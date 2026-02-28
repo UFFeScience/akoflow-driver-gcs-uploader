@@ -1,0 +1,42 @@
+services:
+  gcs-emulator:
+    image: fsouza/fake-gcs-server:latest
+    container_name: gcs-emulator
+    command:
+      - "-scheme"
+      - "http"
+      - "-port"
+      - "4443"
+      - "-data"
+      - "/data"
+    ports:
+      - "4443:4443"
+    volumes:
+      - gcs_data:/data
+    networks:
+      - localnet
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: gcs-uploader
+    env_file:
+      - .env
+    working_dir: /app
+    volumes:
+      - ./:/app
+    depends_on:
+      - gcs-emulator
+    environment:
+      STORAGE_EMULATOR_HOST: http://gcs-emulator:4443
+      GOOGLE_CLOUD_PROJECT: ${GOOGLE_CLOUD_PROJECT:-local-project}
+    networks:
+      - localnet
+
+networks:
+  localnet:
+    driver: bridge
+
+volumes:
+  gcs_data:

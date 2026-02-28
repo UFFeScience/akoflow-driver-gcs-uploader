@@ -1,0 +1,75 @@
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Unit test / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+
+# Logs
+*.log
+
+# =========================
+# Environment / Secrets
+# =========================
+.env
+.env.*
+*.env
+*.key
+*.json
+
+# Service account credentials
+*credentials*.json
+*gcp*.json
+
+# =========================
+# Docker
+# =========================
+docker-compose.override.yml
+*.pid
+*.sock
+
+# Docker volumes data (if mapped locally)
+gcs_data/
+
+# =========================
+# IDE / Editors
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# =========================
+# OS
+# =========================
+Thumbs.db
+.DS_Store
+
+# =========================
+# Local artifacts
+# =========================
+*.tmp
+*.bak
+*.sqlite3
